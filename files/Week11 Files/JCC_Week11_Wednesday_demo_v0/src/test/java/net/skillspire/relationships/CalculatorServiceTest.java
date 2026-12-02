@@ -35,4 +35,11 @@ class CalculatorServiceTest {
     // TODO (independent practice, exercise 1): multipliesInputs with @CsvSource
     // rows 3,4,12; 0,4,0; -2,3,-6. Assert calculator.multiply(a, b) per row.
     // Exercise 3: divisionByZeroThrows above was already completed on Monday.
+    @ParameterizedTest
+    @CsvSource({"2,3,6", "3,4,12", "6,4,24", "0,0,0", "-2,3,-6"})
+    void multiplyInputs(int a, int b, int expected) {
+        assertEquals(expected, calculator.multiply(a, b));
+    }
+
+
 }
