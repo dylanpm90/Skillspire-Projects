@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: net.skillspire.fleet.FleetApiApplicationTests
+-------------------------------------------------------------------------------
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.841 s -- in net.skillspire.fleet.FleetApiApplicationTests

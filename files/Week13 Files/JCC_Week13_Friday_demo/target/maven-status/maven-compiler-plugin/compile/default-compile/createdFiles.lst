@@ -1,0 +1,16 @@
+net\skillspire\fleet\FleetSeeder.class
+net\skillspire\fleet\VehicleEntity.class
+net\skillspire\fleet\ElectricCar.class
+net\skillspire\fleet\FleetApiApplication.class
+net\skillspire\fleet\VehicleRepository.class
+net\skillspire\fleet\VehicleController.class
+net\skillspire\fleet\Vehicle.class
+net\skillspire\fleet\VehicleService.class
+net\skillspire\fleet\FleetSummary.class
+net\skillspire\fleet\Car.class
+net\skillspire\fleet\Chargeable.class
+net\skillspire\fleet\Battery.class
+net\skillspire\fleet\FleetController.class
+net\skillspire\fleet\VehicleSummary.class
+net\skillspire\fleet\Truck.class
+net\skillspire\fleet\ElectricScooter.class

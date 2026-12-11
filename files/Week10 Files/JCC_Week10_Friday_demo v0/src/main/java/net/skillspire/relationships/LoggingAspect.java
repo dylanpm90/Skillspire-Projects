@@ -29,7 +29,7 @@ public class LoggingAspect {
     // TODO: Add @AfterThrowing with pointcut = "placeOrderCall()" and throwing = "ex".
     @AfterThrowing(pointcut = "placeOrderCall()", throwing = "ex")
     public void logAfterThrowing(IllegalArgumentException ex) {
-        System.out.println("Threw-up: " + ex.getMessage());
+        System.out.println("Threw-up: " + ex.getMessage());@
     }
 
     // Accept IllegalArgumentException ex and print "Threw: " followed by ex.getMessage().
