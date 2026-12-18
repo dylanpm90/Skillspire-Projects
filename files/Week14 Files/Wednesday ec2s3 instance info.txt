@@ -1,0 +1,43 @@
+Wednesday ec2/s3 instance info
+
+public ip:
+18.220.33.96
+
+ssh -i "$HOME\.ssh\fleet-key.pem" ec2-user@18.220.33.96
+
+s3
+AWS Region
+US East (Ohio) us-east-2
+
+bucket name:
+fleet-reports-dm-0001
+
+send wednesday jar to ec2:
+scp -i "$HOME\.ssh\fleet-key.pem" .\target\fleet-api-0.0.1-SNAPSHOT.jar ec2-user@18.220.33.96:/home/ec2-user/
+
+ec2 instance:
+BUCKET='fleet-reports-dm-0001'
+sudo tee /etc/systemd/system/fleet-api.service > /dev/null <<EOF
+[Unit]
+Description=Fleet API
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=ec2-user
+WorkingDirectory=/home/ec2-user
+Environment=FLEET_REPORT_BUCKET=$BUCKET
+ExecStart=/usr/bin/java -jar /home/ec2-user/fleet-api-0.0.1-SNAPSHOT.jar
+SuccessExitStatus=143
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
+EOF
+cat /etc/systemd/system/fleet-api.service
+
+export s3 report:
+curl.exe -i -X POST http://18.220.33.96:8080/fleet/export
+
+test if still running:
+http://18.220.33.96:8080/vehicles/T-301

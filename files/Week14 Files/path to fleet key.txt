@@ -1,0 +1,21 @@
+path to fleet key:
+
+"C:\Users\dylan\Downloads\12-14-class-fleet-key.pem"
+
+public ip address for 12-14-fleet api:
+3.128.197.159
+
+move item to key directory:
+Move-Item "C:\Users\dylan\Downloads\12-14-class-fleet-key.pem" "$HOME\.ssh\fleet-key.pem"
+
+connect to ec2:
+ssh -i "$HOME\.ssh\fleet-key.pem" ec2-user@3.128.197.159
+
+bring jar file to ec2 (from fleet IntelliJ terminal):
+scp -i "$HOME\.ssh\fleet-key.pem" .\target\fleet-api-0.0.1-SNAPSHOT.jar ec2-user@3.128.197.159:/home/ec2-user/
+
+access vehicles:
+3.128.197.159:8080/vehicles
+
+curl request:
+curl.exe -i http://3.128.197.159:8080/vehicles/X-999
