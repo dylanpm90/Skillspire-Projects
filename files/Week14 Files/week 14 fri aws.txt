@@ -1,0 +1,27 @@
+week 14 fri aws
+
+ip:
+18.118.255.144
+
+ssh:
+ssh -i "$HOME\.ssh\fleet-key.pem" ec2-user@18.118.255.144
+
+send jar to ec2:
+scp -i "$HOME\.ssh\fleet-key.pem" .\target\fleet-api-0.0.1-SNAPSHOT.jar ec2-user@18.118.255.144:/home/ec2-user/
+
+status check:
+curl.exe -i http://18.118.255.144:8080/actuator/health
+curl.exe -i http://18.118.255.144:8080/vehicles/X-999
+
+instance id:
+i-0a38a9be0adec5bce
+
+search for valid vehicle:
+curl.exe -i http://18.118.255.144:8080/vehicles/C-201
+curl.exe -i http://18.118.255.144:8080/vehicles/T-301
+curl.exe -i http://18.118.255.144:8080/vehicles/X-999
+curl.exe -i http://18.118.255.144:8080/fleet/summary
+
+rca:
+reports:
+curl.exe -i -X POST http://18.118.255.144:8080/fleet/export
