@@ -1,0 +1,40 @@
+# Week 16 Wednesday. GitHub Actions runs every .yml file in .github/workflows/ when an event under on: happens.
+# Commands under run: execute on the GitHub Actions runner (Linux Bash), not on your laptop.
+# YAML: indent with spaces, never tabs. Lines at the same level line up. A - starts a list item.
+
+# Given. The name shown in the repository's Actions tab.
+name: Fleet API CI
+
+# Given. Run this workflow on every push to the main branch.
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  # Given. Each job starts on its own fresh Linux machine at GitHub (the runner).
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      # Given. Copy the repository onto the runner.
+      - name: Check out the code
+        uses: actions/checkout@v5
+
+      # Wed TODO 1: a step named "Set up JDK 21" that uses actions/setup-java@v5 with
+      #   distribution: corretto, java-version: '21' (in quotes) and cache: maven.
+
+      # Wed TODO 2: a step named "Run the Maven test suite" that runs: mvn -B test
+
+  # Wed TODO 3a: a second job named deploy, at the same level as test:, with needs: test
+  #   and runs-on: ubuntu-latest, then steps:.
+  # Wed TODO 3b: in deploy, the same checkout and JDK 21 steps as in test, then a step
+  #   "Package the JAR" that runs: mvn -B package -DskipTests
+  # Wed TODO 3c: a step "Save the JAR as an artifact" that uses actions/upload-artifact@v6 with
+  #   name: fleet-api-jar and path: target/fleet-api-0.0.1-SNAPSHOT.jar
+
+  # Wed TODO 4a: in deploy, a step "Start the app (simulated deployment)" that runs:
+  #   nohup java -jar target/fleet-api-0.0.1-SNAPSHOT.jar > app.log 2>&1 &
+  # Wed TODO 4b: a step "Smoke test" that runs (run: | for several lines):
+  #   curl --fail --silent --show-error --retry 30 --retry-delay 2 --retry-connrefused http://localhost:8080/actuator/health
+  #   curl --fail --silent --show-error http://localhost:8080/vehicles/T-301
+  #   with an echo after each curl, and echo "Smoke test passed" at the end.
+  # Wed TODO 4c (if ahead): a step "Show the app log" with if: failure() that runs: cat app.log

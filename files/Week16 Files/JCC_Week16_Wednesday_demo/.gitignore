@@ -1,0 +1,14 @@
+# Given for Week 16 Wednesday. Files and folders Git leaves out of the repository.
+
+# Build output. Maven makes it again from the source, on your laptop and on the GitHub runner.
+target/
+
+# The log file from logging.file.name in application.properties (Week 14 Friday).
+logs/
+
+# IntelliJ's own settings. They differ on every laptop.
+.idea/
+*.iml
+
+# Keep AWS SSH private keys out of the public repository.
+*.pem

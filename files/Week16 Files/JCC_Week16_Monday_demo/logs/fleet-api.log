@@ -455,3 +455,45 @@
 2026-12-28T19:08:40.481-08:00  INFO 31724 --- [fleet-api] [SpringApplicationShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
 2026-12-28T19:08:40.484-08:00  INFO 31724 --- [fleet-api] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
 2026-12-28T19:08:40.485-08:00  INFO 31724 --- [fleet-api] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+2026-12-28T19:11:42.917-08:00  INFO 1712 --- [fleet-api] [main] n.skillspire.fleet.FleetApiApplication   : Starting FleetApiApplication using Java 27 with PID 1712 (C:\Users\dylan\Documents\Personal documents\Skillspire\projects\Projects\files\Week16 Files\JCC_Week16_Monday_demo\target\classes started by dylan in C:\Users\dylan\Documents\Personal documents\Skillspire\projects\Projects\files\Week16 Files\JCC_Week16_Monday_demo)
+2026-12-28T19:11:42.919-08:00  INFO 1712 --- [fleet-api] [main] n.skillspire.fleet.FleetApiApplication   : No active profile set, falling back to 1 default profile: "default"
+2026-12-28T19:11:43.635-08:00  INFO 1712 --- [fleet-api] [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-28T19:11:43.696-08:00  INFO 1712 --- [fleet-api] [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 51 ms. Found 1 JPA repository interface.
+2026-12-28T19:11:44.040-08:00  INFO 1712 --- [fleet-api] [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8080 (http)
+2026-12-28T19:11:44.052-08:00  INFO 1712 --- [fleet-api] [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-28T19:11:44.052-08:00  INFO 1712 --- [fleet-api] [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.48]
+2026-12-28T19:11:44.107-08:00  INFO 1712 --- [fleet-api] [main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-12-28T19:11:44.107-08:00  INFO 1712 --- [fleet-api] [main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1147 ms
+2026-12-28T19:11:44.260-08:00  INFO 1712 --- [fleet-api] [main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-28T19:11:44.296-08:00  INFO 1712 --- [fleet-api] [main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.6.33.Final
+2026-12-28T19:11:44.317-08:00  INFO 1712 --- [fleet-api] [main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-12-28T19:11:44.539-08:00  INFO 1712 --- [fleet-api] [main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-28T19:11:44.566-08:00  INFO 1712 --- [fleet-api] [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-28T19:11:44.708-08:00  INFO 1712 --- [fleet-api] [main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:fleet user=SA
+2026-12-28T19:11:44.709-08:00  INFO 1712 --- [fleet-api] [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-28T19:11:44.748-08:00  INFO 1712 --- [fleet-api] [main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
+	Database driver: undefined/unknown
+	Database version: 2.3.232
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-28T19:11:45.274-08:00  INFO 1712 --- [fleet-api] [main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-28T19:11:45.295-08:00  INFO 1712 --- [fleet-api] [main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-28T19:11:45.456-08:00  INFO 1712 --- [fleet-api] [main] net.skillspire.fleet.VehicleService      : VehicleService created; Spring passed in the VehicleRepository
+2026-12-28T19:11:45.888-08:00  INFO 1712 --- [fleet-api] [main] net.skillspire.fleet.VehicleController   : VehicleController created; Spring passed in the VehicleService
+2026-12-28T19:11:45.902-08:00  WARN 1712 --- [fleet-api] [main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-12-28T19:11:46.102-08:00  INFO 1712 --- [fleet-api] [main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-12-28T19:11:46.156-08:00  INFO 1712 --- [fleet-api] [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8080 (http) with context path '/'
+2026-12-28T19:11:46.163-08:00  INFO 1712 --- [fleet-api] [main] n.skillspire.fleet.FleetApiApplication   : Started FleetApiApplication in 3.619 seconds (process running for 4.017)
+2026-12-28T19:11:46.455-08:00  INFO 1712 --- [fleet-api] [main] net.skillspire.fleet.FleetSeeder         : FleetSeeder: saved 4 vehicles to H2
+2026-12-28T19:12:07.102-08:00  INFO 1712 --- [fleet-api] [http-nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-28T19:12:07.103-08:00  INFO 1712 --- [fleet-api] [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-28T19:12:07.103-08:00  INFO 1712 --- [fleet-api] [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 0 ms
+2026-12-28T19:12:07.127-08:00  INFO 1712 --- [fleet-api] [http-nio-8080-exec-1] net.skillspire.fleet.FleetController     : GET /fleet/summary -> FleetController.getSummary
+2026-12-28T19:12:15.255-08:00  INFO 1712 --- [fleet-api] [SpringApplicationShutdownHook] o.s.b.w.e.tomcat.GracefulShutdown        : Commencing graceful shutdown. Waiting for active requests to complete
+2026-12-28T19:12:15.261-08:00  INFO 1712 --- [fleet-api] [tomcat-shutdown] o.s.b.w.e.tomcat.GracefulShutdown        : Graceful shutdown complete
+2026-12-28T19:12:15.264-08:00  INFO 1712 --- [fleet-api] [SpringApplicationShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-12-28T19:12:15.266-08:00  INFO 1712 --- [fleet-api] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-12-28T19:12:15.266-08:00  INFO 1712 --- [fleet-api] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
