@@ -1,0 +1,4 @@
+week 16 git notes
+
+git config --global user.name "DD MacKay"
+git config --global user.email "82914339+dylanpm90@users.noreply.github.com"
